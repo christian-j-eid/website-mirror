@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v }}" />
 </head>
 <body>
@@ -16,14 +24,18 @@
   <nav>
     <div class="nav-inner">
       <a href="#hero" class="nav-logo-link">
-        <img src="{{ url_for('static', filename='images/logo1-clear.png') }}" alt="{{ p.name }}" class="nav-logo-img" />
+        <img src="{{ url_for('static', filename='images/logo1-clear.png') }}" alt="{{ p.name }}" class="nav-logo-img logo-light" />
+        <img src="{{ url_for('static', filename='images/logo1-black.png') }}" alt="{{ p.name }}" class="nav-logo-img logo-dark" />
       </a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+      </div>
     </div>
   </nav>
 
@@ -31,7 +43,7 @@
   <section id="hero">
     <div class="container">
       <p class="hero-label">Portfolio</p>
-      <h1>Hi, I'm<br />{{ p.name }}.</h1>
+      <h1>{{ p.name }}</h1>
       <p class="hero-tagline">{{ p.tagline }}</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View my work</a>
@@ -42,7 +54,7 @@
 
   <!-- About -->
   <section id="about">
-    <div class="container fade-in">
+    <div class="container">
       <p class="section-label">About</p>
       <h2>A bit about me</h2>
       <p class="about-text">{{ p.about }}</p>
@@ -70,7 +82,7 @@
 
   <!-- Experience -->
   <section id="experience">
-    <div class="container fade-in">
+    <div class="container">
       <p class="section-label">Experience</p>
       <h2>Career</h2>
       <div class="experience-list">
@@ -79,10 +91,12 @@
           <div class="experience-header">
             <div>
               <h3 class="experience-role">{{ job.role }}</h3>
-              {% if job.org %}
+              {% if job.org and job.org.strip() %}
               <span class="experience-org">
                 {{ job.org }}{% if job.location %} · {{ job.location }}{% endif %}
               </span>
+              {% elif job.location %}
+              <span class="experience-org">{{ job.location }}</span>
               {% endif %}
             </div>
             {% if job.period %}<span class="experience-period">{{ job.period }}</span>{% endif %}
@@ -107,7 +121,7 @@
 
   <!-- Projects -->
   <section id="projects">
-    <div class="container fade-in">
+    <div class="container">
       <p class="section-label">Work</p>
       <h2>Projects</h2>
       <div class="projects-grid">
@@ -138,12 +152,9 @@
 
   <!-- Contact -->
   <section id="contact">
-    <div class="container fade-in">
+    <div class="container">
       <p class="section-label">Contact</p>
-      <h2>Let's talk</h2>
-      <p class="contact-text">
-        Whether it's a project, an opportunity, or just a question — my inbox is open.
-      </p>
+
       <div class="contact-links">
         {% if p.email %}
         <a href="mailto:{{ p.email }}" class="btn btn-primary">{{ p.email }}</a>

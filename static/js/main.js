@@ -1,3 +1,26 @@
+// Theme toggle
+const root = document.documentElement;
+
+function getTheme() {
+  return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    root.setAttribute("data-theme", "dark");
+  } else {
+    root.removeAttribute("data-theme");
+  }
+  localStorage.setItem("theme", theme);
+  if (toggleBtn) toggleBtn.textContent = theme === "dark" ? "☀" : "☾";
+}
+
+const toggleBtn = document.getElementById("theme-toggle");
+if (toggleBtn) {
+  toggleBtn.textContent = getTheme() === "dark" ? "☀" : "☾";
+  toggleBtn.addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
+}
+
 // Fade-in on scroll
 const observer = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
