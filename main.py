@@ -50,7 +50,3 @@ def not_found(_):
 @app.errorhandler(500)
 def server_rror(_):
     return "An error occurred.", 500
-
-
-if __name__ == "__main__":
-    app.run(debug=False)

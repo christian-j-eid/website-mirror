@@ -214,6 +214,21 @@ h2 {
   margin-bottom: 1.5rem;
 }
 
+/* ── Parallax Banner ── */
+.parallax-banner {
+  height: 320px;
+  background-image: url('/static/images/Lake.jpeg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .parallax-banner {
+    background-attachment: scroll;
+  }
+}
+
 /* ── About ── */
 .about-text {
   font-size: 1.05rem;

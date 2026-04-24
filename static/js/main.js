@@ -1,3 +1,9 @@
+if (history.scrollRestoration) history.scrollRestoration = "manual";
+history.replaceState(null, "", window.location.pathname);
+document.documentElement.style.scrollBehavior = "auto";
+window.scrollTo(0, 0);
+requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = ""; });
+
 // Theme toggle
 const root = document.documentElement;
 

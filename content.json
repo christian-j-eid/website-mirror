@@ -20,6 +20,19 @@
   ],
   "experience": [
     {
+      "role": "Teacher Associate",
+      "org": "The Center for Discovery",
+      "location": "Monticello, NY",
+      "period": "Sep 2025 – Present",
+      "bullets": [
+        "Collaborate in a team of four teachers and teacher associates, as well as clinicians.",
+        "Communicate clearly and precisely to guide students with complex conditions, including autism spectrum disorder (ASD), to help them develop life skills, communicate clearly, and self-regulate.",
+        "Take lead on de-escalating disruptions in the classroom; implement Strategies for Crisis Intervention and Prevention (SCIP-R) training to ensure safety of students using behavior intervention techniques.",
+        "Serve as primary morning caretaker for residential students."
+      ],
+      "tags": ["Special Education", "ASD", "SCIP-R", "Behavior Intervention"]
+    },
+    {
       "role": "Volunteer Website Developer & Data Analyst",
       "org": "",
       "location": "Philadelphia, PA",
