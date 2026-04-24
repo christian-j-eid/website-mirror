@@ -73,7 +73,7 @@
       "title": "Kenwood KR-9400 3D Model Explorer",
       "description": "An interactive 3D explorer for the Kenwood 9400 stereo receiver, built around a custom Blender model. Clickable components surface descriptions of each part's function and guide users through diagnosing common issues and tracing their source.",
       "tags": ["Three.js", "JavaScript", "Blender"],
-      "url": "",
+      "url": "https://christian-j-eid.github.io/Kenwood9400Explorer/",
       "source": "https://github.com/christian-j-eid/Kenwood9400Explorer"
     },
     {
